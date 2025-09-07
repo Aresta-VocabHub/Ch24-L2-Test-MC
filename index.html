@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farsi Vocabulary Challenge - Chapter 24_Lesson 2</title>
+<style>
+  body {
+    font-family: "Times New Roman", serif;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  h1, h2, #vocab-word, #context-section {
+    text-align: center;
+  }
+  h1 {
+    font-weight: bold;
+    font-size: 1.9rem;
+    margin-bottom: 0;
+  }
+  h2 {
+    font-weight: normal;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  #vocab-word {
+    font-size: 1.65rem; /* slightly smaller than before but larger than before-reduced */
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  #answers {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .answer-box {
+    color: white;
+    font-family: "Times New Roman", serif;
+    font-size: 1.3rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .answer-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 12px rgba(0,0,0,0.35);
+  }
+  .answer-box:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.25) inset;
+  }
+  .color-blue { background-color: #2196f3; }
+  .color-orange { background-color: #ff9800; }
+  .color-purple { background-color: #9c27b0; }
+  .answer-box .feedback { margin-left: 15px; font-size: 1.5rem; }
+  #context-section {
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  #reveal-btn {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 7px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  #reveal-btn.active {
+    background-color: #4caf50;
+    box-shadow: 0 0 15px #4caf50;
+  }
+  #reveal-indicator {
+    display: none;
+    text-align: center; /* center both arrow and text */
+    animation: bounce 1s infinite;
+    margin-top: 5px;
+  }
+  #reveal-arrow {
+    display: block;
+    font-size: 1.5rem;  /* bigger arrow */
+    margin-bottom: 2px;
+  }
+  #reveal-text {
+    display: block;
+    font-size: 1.2rem;
+    color: brown;       /* font color brown */
+    font-weight: bold;  /* bold text */
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  #farsi-context {
+    filter: blur(6px);
+    font-size: 1.4rem;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    user-select: none;
+    min-height: 55px;
+    margin: 0 auto;
+    max-width: 600px;
+  }
+  #farsi-context.context-clear { filter: none; user-select: text; }
+  #english-context {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+    min-height: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem;
+  }
+  audio { width: 100%; margin-top: 10px; outline: none; }
+  #navigation { display: flex; justify-content: space-between; align-items: center; }
+  button {
+    font-family: "Times New Roman", serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    cursor: pointer;
+    background-color: #2196f3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+  }
+  button:disabled { background-color: #90caf9; cursor: not-allowed; }
+  #progress-text { font-size: 1rem; }
+  @media (max-width: 480px) {
+    body { margin: 10px; }
+    .answer-box { font-size: 1rem; padding: 8px 15px; }
+  }
+  #audio-mc-section {
+    display: none;
+    text-align: center;
+    margin-top: 25px;
+  }
+  #audio-mc-section p {
+    font-weight: bold;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  #audio-mc-section .answer-box {
+    font-size: 1.3rem;
+    margin: 12px auto;
+    max-width: 650px;
+    padding: 10px 20px;
+    border: none;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+  }
+  #audio-mc-section .answer-box .feedback {
+    font-size: 1.6rem;
+    margin-left: 15px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Farsi Vocabulary Challenge</h1>
+<h2>Chapter 24_Lesson 2</h2>
+
+<div id="vocab-word">Loading...</div>
+<div id="answers"></div>
+
+<div id="context-section">
+  <button id="reveal-btn">Reveal Context</button>
+  <div id="reveal-indicator">
+    <span id="reveal-arrow">⬆️</span>
+    <span id="reveal-text">Now you can click Reveal Context! 🎉</span>
+  </div>
+  <div id="farsi-context">...</div>
+  <div id="english-context"></div>
+  <audio id="audio-player" controls preload="none">
+    <source src="" type="audio/wav" />
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<div id="audio-mc-section"></div>
+
+<div id="navigation">
+  <button id="back-btn">Back</button>
+  <div id="progress-text"></div>
+  <button id="next-btn">Next</button>
+</div>
+
+<script>
+const vocabData = [
+  {
+    word: "اِکران",
+    correct: "screening, release",
+    distractors: ["to award", "to depict"],
+    farsiContext: "فیلم جدید کارگردان مشهور پس از ماه‌ها تبلیغات گسترده، در سینماهای سراسر کشور به اکران عمومی درآمد و با استقبال بی‌نظیر تماشاگران روبه‌رو شد",
+    englishContext: "The famous director’s new film, after months of extensive advertising, was publicly released in cinemas across the country and was met with an overwhelming reception from the audience",
+    audio: "01.wav",
+    multipleChoice: [
+      {
+        question: "What happened to the director’s new film?",
+        options: [
+          { answer: "It was canceled due to low interest", correct: false },
+          { answer: "It was publicly released and well received by audiences", correct: true },
+          { answer: "It was only shown privately to friends", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "تقدیم کردن، اِهدا کردن",
+    correct: "to award, to give",
+    distractors: ["screening, release", "to depict"],
+    farsiContext: "دانشجویان پس از پایان پروژه تحقیقاتی خود، آن را با احترام فراوان به استادشان تقدیم کردند تا از زحمات او قدردانی کرده باشند",
+    englishContext: "After completing their research project, the students respectfully presented it to their professor as a gesture of appreciation for his efforts",
+    audio: "02.wav",
+    multipleChoice: [
+      {
+        question: "What did the students do with their project?",
+        options: [
+          { answer: "They kept it private and did not share it", correct: false },
+          { answer: "They submitted it online without informing anyone", correct: false },
+          { answer: "They respectfully presented it to their professor", correct: true }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بِه تَصویر کِشیدَن",
+    correct: "to portray, to depict",
+    distractors: ["to award", "screening, release"],
+    farsiContext: "نقاش توانست احساسات عمیق مردم شهر را در دوران جنگ، به شکلی هنرمندانه در تابلوهای خود به تصویر بکشد",
+    englishContext: "The painter was able to artistically depict the deep emotions of the townspeople during the war in his paintings",
+    audio: "03.wav",
+    multipleChoice: [
+      {
+        question: "What did the painter depict in his work?",
+        options: [
+          { answer: "The deep emotions of the townspeople during the war", correct: true },
+          { answer: "Only the city architecture", correct: false },
+          { answer: "Random landscapes unrelated to people", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "بهره گیری",
+    correct: "utilization",
+    distractors: ["creativity", "graduate"],
+    farsiContext: "مدیر شرکت با بهره‌گیری از فناوری‌های نوین توانست هزینه‌های تولید را کاهش دهد و در بازار رقابت جایگاه بالاتری به دست آورد",
+    englishContext: "By utilizing modern technologies, the company’s manager was able to reduce production costs and achieve a higher position in the competitive market",
+    audio: "04.wav",
+    multipleChoice: [
+      {
+        question: "How did the manager improve production and market position?",
+        options: [
+          { answer: "By copying competitor strategies without innovation", correct: false },
+          { answer: "By utilizing modern technologies", correct: true },
+          { answer: "By hiring more staff without new technologies", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "تَرجیحاً",
+    correct: "preferably",
+    distractors: ["simplicity", "spectator"],
+    farsiContext: "جلسه باید ترجیحاً در صبح برگزار شود تا همه اعضا بتوانند با انرژی بیشتری در بحث‌های علمی شرکت کنند",
+    englishContext: "The meeting should preferably be held in the morning so that all members can participate in the discussions with more energy",
+    audio: "05.wav",
+    multipleChoice: [
+      {
+        question: "When should the meeting ideally be held?",
+        options: [
+          { answer: "During lunch break", correct: false },
+          { answer: "In the morning", correct: true },
+          { answer: "Late at night", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "تَماشاگَر",
+    correct: "spectator",
+    distractors: ["audience", "critic"],
+    farsiContext: "تماشاگران با شور و هیجان فراوان پس از پایان نمایش، بازیگران را با دست زدن های طولانی تشویق کردند",
+    englishContext: "The spectators enthusiastically applauded the actors with prolonged clapping after the performance ended",
+    audio: "06.wav",
+    multipleChoice: [
+      {
+        question: "Who applauded the actors after the performance?",
+        options: [
+          { answer: "The cast members", correct: false },
+          { answer: "The spectators", correct: true },
+          { answer: "The critics", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "خِرس",
+    correct: "bear",
+    distractors: ["adolescent", "palm (tree)"],
+    farsiContext: "در سفر به جنگل‌های شمال ایران، گروهی از کوهنوردان با یک خرس قهوه‌ای بزرگ روبه‌رو شدند که در حال جستجوی غذا بود",
+    englishContext: "During a trip to the northern forests of Iran, a group of mountaineers encountered a large brown bear that was searching for food",
+    audio: "07.wav",
+    multipleChoice: [
+      {
+        question: "What animal did the mountaineers encounter?",
+        options: [
+          { answer: "A palm tree", correct: false },
+          { answer: "A large brown bear", correct: true },
+          { answer: "A desert fox", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "خَلاّقیّت",
+    correct: "creativity",
+    distractors: ["utilization", "graduate"],
+    farsiContext: "پیشرفت‌های علمی و فناوری تنها زمانی به نتیجه می‌رسد که خلاقیت و نوآوری پژوهشگران به کار گرفته شود",
+    englishContext: "Scientific and technological advancements only succeed when researchers’ creativity and innovation are applied",
+    audio: "08.wav",
+    multipleChoice: [
+      {
+        question: "What ensures scientific and technological advancements succeed?",
+        options: [
+          { answer: "Only financial investment", correct: false },
+          { answer: "Researchers’ creativity and innovation", correct: true },
+          { answer: "Government regulations alone", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "دانِش‌آموخِته",
+    correct: "graduate",
+    distractors: ["creativity", "utilization"],
+    farsiContext: "دانش‌آموخته دانشگاه تهران پس از سال‌ها تلاش، توانست در یکی از معتبرترین مؤسسات پژوهشی اروپا مشغول به کار شود",
+    englishContext: "A graduate of the University of Tehran, after years of effort, managed to work at one of the most prestigious research institutes in Europe",
+    audio: "09.wav",
+    multipleChoice: [
+      {
+        question: "Who was able to work at a prestigious research institute in Europe?",
+        options: [
+          { answer: "A tourist visiting Europe", correct: false },
+          { answer: "A graduate of the University of Tehran", correct: true },
+          { answer: "A current student of a local school", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "دَرآمَد‌زایی",
+    correct: "generating income",
+    distractors: ["to exceed", "utilization"],
+    farsiContext: "سرمایه‌گذاری در صنعت گردشگری می‌تواند برای کشور درآمدزایی قابل توجهی به همراه داشته باشد",
+    englishContext: "Investment in the tourism industry can generate significant income for the country",
+    audio: "10.wav",
+    multipleChoice: [
+      {
+        question: "What can tourism investment provide for the country?",
+        options: [
+          { answer: "Only job losses", correct: false },
+          { answer: "Significant income", correct: true },
+          { answer: "Environmental problems", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "دَرگُذَشتَن  (درگذر)",
+    correct: "to pass away",
+    distractors: ["stroke", "simplicity"],
+    farsiContext: "او پس از یک بیماری طولانی‌مدت درگذشت و دوستان و خانواده‌اش مراسم باشکوهی برای بزرگداشت او برگزار کردند",
+    englishContext: "He passed away after a long illness, and his friends and family held a grand ceremony in his honor",
+    audio: "11.wav",
+    multipleChoice: [
+      {
+        question: "What happened to the person after a long illness?",
+        options: [
+          { answer: "He passed away", correct: true },
+          { answer: "He recovered completely", correct: false },
+          { answer: "He went on a long trip", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "سادِگی",
+    correct: "simplicity",
+    distractors: ["preferably", "spectator"],
+    farsiContext: "سادگی رفتار و گفتار او باعث شد که همه اطرافیان به او اعتماد کنند و سخنانش را بی‌هیچ تردیدی بپذیرند",
+    englishContext: "The simplicity of his behavior and speech made everyone around him trust him and accept his words without hesitation",
+    audio: "12.wav",
+    multipleChoice: [
+      {
+        question: "Why did people trust him and accept his words?",
+        options: [
+          { answer: "Because he was wealthy", correct: false },
+          { answer: "Because of the simplicity of his behavior and speech", correct: true },
+          { answer: "Because of his fancy clothing", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "سِکتِهٔ مَغزی",
+    correct: "stroke",
+    distractors: ["to pass away", "adolescent"],
+    farsiContext: "پزشکان تأکید می‌کنند که مصرف بیش از حد نمک و چربی می‌تواند خطر سکتهٔ مغزی را افزایش دهد",
+    englishContext: "Doctors emphasize that excessive consumption of salt and fat can increase the risk of a stroke",
+    audio: "13.wav",
+    multipleChoice: [
+      {
+        question: "What health risk increases with too much salt and fat?",
+        options: [
+          { answer: "Diabetes", correct: false },
+          { answer: "Stroke", correct: true },
+          { answer: "Broken bones", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "عَرصِه",
+    correct: "field, domain",
+    distractors: ["spectator", "audience"],
+    farsiContext: "دانشمندان ایرانی در عرصهٔ فناوری‌های نوین توانسته‌اند دستاوردهای چشمگیری در سطح جهانی به ثبت برسانند",
+    englishContext: "Iranian scientists, in the field of modern technologies, have been able to register remarkable achievements on a global scale",
+    audio: "14.wav",
+    multipleChoice: [
+      {
+        question: "In which area did Iranian scientists achieve remarkable results?",
+        options: [
+          { answer: "Sports competitions", correct: false },
+          { answer: "Modern technologies", correct: true },
+          { answer: "Culinary arts", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "عَلاقِمَند",
+    correct: "enthusiast, fan",
+    distractors: ["critic", "graduate"],
+    farsiContext: "او به دلیل علاقه‌مندی فراوان به موسیقی سنتی ایران، سال‌ها به آموزش و پژوهش در این زمینه پرداخت",
+    englishContext: "Due to his great passion for traditional Iranian music, he spent many years teaching and researching in this field",
+    audio: "15.wav",
+    multipleChoice: [
+      {
+        question: "Why did he spend many years teaching and researching?",
+        options: [
+          { answer: "He was forced by the government", correct: false },
+          { answer: "Because of his passion for traditional Iranian music", correct: true },
+          { answer: "To gain financial profit only", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "فَراتَر رفتن",
+    correct: "to go beyond, to exceed",
+    distractors: ["generating income", "utilization"],
+    farsiContext: "برای موفقیت در زندگی، باید از مرز توانایی‌های کنونی فراتر رفت و به چالش‌های جدید روی آورد",
+    englishContext: "To succeed in life, one must go beyond current abilities and embrace new challenges",
+    audio: "16.wav",
+    multipleChoice: [
+      {
+        question: "What must one do to succeed in life?",
+        options: [
+          { answer: "Go beyond current abilities and face new challenges", correct: true },
+          { answer: "Stay within current skills only", correct: false },
+          { answer: "Avoid challenges at all costs", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "فیلمساز",
+    correct: "filmmaker",
+    distractors: ["critic", "screening, release"],
+    farsiContext: "فیلمساز جوان با بودجه‌ای اندک توانست اثری تولید کند که در جشنواره‌های بین‌المللی برنده جایزه شد",
+    englishContext: "The young filmmaker, with a small budget, managed to produce a work that won awards at international festivals",
+    audio: "17.wav",
+    multipleChoice: [
+      {
+        question: "Who produced the award-winning work?",
+        options: [
+          { answer: "The film critic", correct: false },
+          { answer: "The young filmmaker", correct: true },
+          { answer: "The cinema audience", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "فیلمنامِه",
+    correct: "script",
+    distractors: ["critic", "audience"],
+    farsiContext: "فیلم‌نامهٔ این اثر به‌گونه‌ای نوشته شده است که بیننده را تا پایان فیلم در تعلیق و هیجان نگه می‌دارد",
+    englishContext: "The script of this work is written in such a way that it keeps the viewer in suspense and excitement until the end",
+    audio: "18.wav",
+    multipleChoice: [
+      {
+        question: "What keeps the viewer in suspense until the end?",
+        options: [
+          { answer: "The script", correct: true },
+          { answer: "The auditorium seats", correct: false },
+          { answer: "The lighting", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "قَهرِمان",
+    correct: "champion",
+    distractors: ["filmmaker", "graduate"],
+    farsiContext: "قهرمان مسابقات جهانی نه‌تنها از نظر ورزشی، بلکه از نظر اخلاقی نیز الگوی بسیاری از جوانان شد",
+    englishContext: "The champion of the world competitions became a role model for many young people, not only in sports but also in morality",
+    audio: "19.wav",
+    multipleChoice: [
+      {
+        question: "Who became a role model for young people?",
+        options: [
+          { answer: "A local teacher", correct: false },
+          { answer: "The world champion", correct: true },
+          { answer: "A movie director", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "گِرامیداشت",
+    correct: "tribute, honoring",
+    distractors: ["screening, release", "audience"],
+    farsiContext: "مراسم گرامیداشت استاد بزرگ ادبیات فارسی با حضور شاگردان و همکاران او در تالار وحدت برگزار شد",
+    englishContext: "The tribute ceremony for the great master of Persian literature was held in Vahdat Hall with the presence of his students and colleagues",
+    audio: "20.wav",
+    multipleChoice: [
+      {
+        question: "What kind of ceremony was held for the Persian literature master?",
+        options: [
+          { answer: "A tribute ceremony", correct: true },
+          { answer: "A music concert", correct: false },
+          { answer: "A sports event", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "گیشِه",
+    correct: "box office,counter",
+    distractors: ["audience", "spectator"],
+    farsiContext: "بلیت‌های کنسرت تنها چند ساعت پس از باز شدن گیشه به طور کامل فروخته شد",
+    englishContext: "The concert tickets were completely sold out just a few hours after the box office opened",
+    audio: "21.wav",
+    multipleChoice: [
+      {
+        question: "Where were the concert tickets sold out quickly?",
+        options: [
+          { answer: "At the auditorium entrance", correct: false },
+          { answer: "At the box office", correct: true },
+          { answer: "Online streaming", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "مُخاطَب",
+    correct: "audience",
+    distractors: ["spectator", "critic"],
+    farsiContext: "سخنران باید پیش از سخنرانی، سطح علمی مخاطبان خود را به‌خوبی بشناسد تا بتواند ارتباط مؤثری برقرار کند",
+    englishContext: "A speaker should thoroughly understand the academic level of their audience before delivering a speech to establish effective communication",
+    audio: "22.wav",
+    multipleChoice: [
+      {
+        question: "Who should the speaker understand before delivering the speech?",
+        options: [
+          { answer: "The audience", correct: true },
+          { answer: "The critics", correct: false },
+          { answer: "The other speakers", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "مُنتَقِد",
+    correct: "critic",
+    distractors: ["audience", "filmmaker"],
+    farsiContext: "منتقدان سینما معتقدند که فیلم اخیر کارگردان به دلیل ضعف در فیلمنامه نتوانسته نظر مثبت تماشاگران را جلب کند",
+    englishContext: "Film critics believe that the director’s latest movie failed to win the audience’s approval due to weaknesses in the script",
+    audio: "23.wav",
+    multipleChoice: [
+      {
+        question: "Who criticized the director’s latest movie?",
+        options: [
+          { answer: "Film critics", correct: true },
+          { answer: "The lead actor", correct: false },
+          { answer: "The audience", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "نامزَد شدن",
+    correct: "to be nominated",
+    distractors: ["champion", "filmmaker"],
+    farsiContext: "او پس از سال‌ها تلاش سیاسی، نامزد انتخابات ریاست جمهوری شد ولی  متاٰسفانه در انتخابات پیروز نشد",
+    englishContext: "After years of political effort, he became a candidate for the presidential election but unfortunately did not win",
+    audio: "24.wav",
+    multipleChoice: [
+      {
+        question: "What political event did he participate in?",
+        options: [
+          { answer: "He won the presidential election", correct: false },
+          { answer: "He became a candidate for the election", correct: true },
+          { answer: "He retired from politics", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "نَخل",
+    correct: "palm (tree)",
+    distractors: ["bear", "adolescent"],
+    farsiContext: "در مناطق کویری ایران، نخل یکی از مهم‌ترین درختانی است که هم سایه می‌دهد و هم محصول ارزشمندی به نام خرما تولید می کند",
+    englishContext: "In Iran’s desert regions, the palm tree is one of the most important trees, providing both shade and a valuable product called dates",
+    audio: "25.wav",
+    multipleChoice: [
+      {
+        question: "What tree provides shade and produces dates?",
+        options: [
+          { answer: "Palm tree", correct: true },
+          { answer: "Oak tree", correct: false },
+          { answer: "Pine tree", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "نُوجَوان",
+    correct: "adolescent",
+    distractors: ["audience", "spectator"],
+    farsiContext: "نوجوانان امروز بیش از هر زمان دیگری به فناوری‌های دیجیتال وابسته شده‌اند و بدون آن نمی توانند عملکرد خوبی داشته باشند",
+    englishContext: "Today’s adolescents are more dependent on digital technologies than ever before and cannot perform well without them",
+    audio: "26.wav",
+    multipleChoice: [
+      {
+        question: "Who is highly dependent on digital technologies?",
+        options: [
+          { answer: "Elderly people", correct: false },
+          { answer: "Adolescents", correct: true },
+          { answer: "Animals", correct: false }
+        ]
+      }
+    ]
+  },
+  {
+    word: "هَمِه‌گیری",
+    correct: "epidemic",
+    distractors: ["adolescent", "spectator"],
+    farsiContext: "همه‌گیری کرونا موجب تغییرات اساسی در سبک زندگی مردم سراسر جهان شد",
+    englishContext: "The COVID-19 pandemic caused fundamental changes in people’s lifestyles around the world",
+    audio: "27.wav",
+    multipleChoice: [
+      {
+        question: "What caused major changes in global lifestyles?",
+        options: [
+          { answer: "A new movie release", correct: false },
+          { answer: "COVID-19 pandemic", correct: true },
+          { answer: "A music festival", correct: false }
+        ]
+      }
+    ]
+  }
+];
+
+let currentIndex = 0;
+let currentChances = 0;
+let answeredCorrectly = false;
+
+const vocabWordElem = document.getElementById("vocab-word");
+const answersElem = document.getElementById("answers");
+const farsiContextElem = document.getElementById("farsi-context");
+const englishContextElem = document.getElementById("english-context");
+const audioPlayer = document.getElementById("audio-player");
+const backBtn = document.getElementById("back-btn");
+const nextBtn = document.getElementById("next-btn");
+const progressText = document.getElementById("progress-text");
+const revealBtn = document.getElementById("reveal-btn");
+const revealIndicator = document.getElementById("reveal-indicator");
+const audioMCSection = document.getElementById("audio-mc-section");
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function loadWord(index) {
+  const vocab = vocabData[index];
+  currentChances = 0;
+  answeredCorrectly = false;
+
+  vocabWordElem.textContent = vocab.word;
+
+  let options = [
+    { text: vocab.correct, isCorrect: true },
+    { text: vocab.distractors[0], isCorrect: false },
+    { text: vocab.distractors[1], isCorrect: false },
+  ];
+  options = shuffleArray(options);
+
+  answersElem.innerHTML = "";
+  const colors = ["color-blue", "color-orange", "color-purple"];
+  options.forEach((option, idx) => {
+    const div = document.createElement("div");
+    div.className = `answer-box ${colors[idx]}`;
+    div.textContent = option.text;
+    div.dataset.isCorrect = option.isCorrect;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (answeredCorrectly) return;
+      if (div.classList.contains("disabled")) return;
+
+      currentChances++;
+
+      if (option.isCorrect) {
+        feedbackSpan.textContent = "✅";
+        answeredCorrectly = true;
+        disableAllExcept(div);
+        if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+      } else {
+        feedbackSpan.textContent = "❌";
+        if (currentChances >= 2) {
+          showCorrectAnswer();
+          disableAllExcept(null);
+          if (vocab.multipleChoice) showAudioMC(vocab.multipleChoice[0]);
+        } else {
+          div.classList.add("disabled");
+        }
+      }
+    });
+
+    answersElem.appendChild(div);
+  });
+
+  farsiContextElem.textContent = vocab.farsiContext;
+  farsiContextElem.classList.remove("context-clear");
+  englishContextElem.textContent = "";
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+
+  audioPlayer.src = vocab.audio;
+  audioPlayer.load();
+
+  progressText.textContent = `Vocabulary ${index + 1} of ${vocabData.length}`;
+  backBtn.disabled = index === 0;
+  nextBtn.disabled = index === vocabData.length - 1;
+
+  audioMCSection.style.display = "none";
+}
+
+function disableAllExcept(exceptDiv) {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+function showCorrectAnswer() {
+  const answerBoxes = answersElem.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box.dataset.isCorrect === "true") box.querySelector(".feedback").textContent = "✅"; });
+}
+
+function showAudioMC(mcData) {
+  if (!mcData) return;
+  audioMCSection.style.display = "block";
+  audioMCSection.innerHTML = "";
+
+  const questionElem = document.createElement("p");
+  questionElem.textContent = mcData.question;
+  audioMCSection.appendChild(questionElem);
+
+  mcData.options.forEach((opt, idx) => {
+    const div = document.createElement("div");
+    const colors = ["color-blue", "color-orange", "color-purple"];
+    div.className = `answer-box ${colors[idx]}`;
+    div.dataset.correct = opt.correct;
+    div.textContent = opt.answer;
+
+    const feedbackSpan = document.createElement("span");
+    feedbackSpan.className = "feedback";
+    div.appendChild(feedbackSpan);
+
+    div.addEventListener("click", () => {
+      if (div.classList.contains("disabled")) return;
+
+      if (opt.correct) {
+        feedbackSpan.textContent = "✅";
+        revealBtn.disabled = false;
+        revealBtn.classList.add("active");
+        revealIndicator.style.display = "block";
+        disableAllAudioExcept(div);
+      } else {
+        feedbackSpan.textContent = "❌";
+        div.classList.add("disabled");
+        const remaining = audioMCSection.querySelectorAll(".answer-box:not(.disabled)");
+        if (remaining.length === 1) {
+          remaining[0].querySelector(".feedback").textContent = "✅";
+          revealBtn.disabled = false;
+          revealBtn.classList.add("active");
+          revealIndicator.style.display = "block";
+          disableAllAudioExcept(remaining[0]);
+        }
+      }
+    });
+
+    audioMCSection.appendChild(div);
+  });
+}
+
+function disableAllAudioExcept(exceptDiv) {
+  const answerBoxes = audioMCSection.querySelectorAll(".answer-box");
+  answerBoxes.forEach(box => { if (box !== exceptDiv) box.classList.add("disabled"); });
+}
+
+revealBtn.addEventListener("click", () => {
+  farsiContextElem.classList.add("context-clear");
+  englishContextElem.textContent = vocabData[currentIndex].englishContext;
+  revealBtn.disabled = true;
+  revealBtn.classList.remove("active");
+  revealIndicator.style.display = "none";
+});
+
+backBtn.addEventListener("click", () => {
+  if (currentIndex > 0) { currentIndex--; loadWord(currentIndex); }
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < vocabData.length - 1) { currentIndex++; loadWord(currentIndex); }
+});
+
+loadWord(currentIndex);
+</script>
+</body>
+</html>
